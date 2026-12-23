@@ -1,0 +1,102 @@
+:root{--bg:#fbfcfd;--text:#17212b;--muted:#5d6b78;--line:#e1e7ec;--water:#fa0303;color-scheme:light}
+:root.dark{--bg:#0c141c;--text:#e8f1f8;--muted:#9fb0bf;--line:#243442;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:15px/1.7 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);transition:background .4s,color .4s;overflow-x:hidden}
+main{max-width:660px;margin:auto;padding:64px 22px 130px}
+section{margin-top:48px}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.15;letter-spacing:-.03em}
+h2{font-size:19px;margin-bottom:12px}
+p,small,time{color:var(--muted)}
+
+/* Landing animation */
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.hero>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.photo{animation:none;flex:none;width:130px;height:130px}
+.photo img{width:100%;height:100%;object-fit:cover;}
+#name{background:linear-gradient(90deg,var(--text),var(--water),var(--text)) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 4s linear infinite}
+.hand{display:inline-block;animation:wave 2s ease-in-out infinite;transform-origin:70% 70%}
+.ripple{display:none}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.row i{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-style:normal;font-weight:700}
+.row div{flex:1;display:flex;flex-direction:column;line-height:1.4}
+time{font-size:12px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:3px 14px;transition:.25s}
+.build h2,.contact h2{text-align:center;font-size:30px}
+.build ol{list-style:none;border-left:2px solid var(--line);margin-left:8px}
+.build li{position:relative;padding:0 0 20px 24px}
+.build li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--water)}
+
+/* Get in touch stars */
+.contact{position:relative;isolation:isolate;text-align:center;border:1px solid var(--line);border-radius:20px;padding:48px 24px 40px}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:20px}
+.badge{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);padding:2px 18px;border-radius:10px;background:var(--text);color:var(--bg);font-size:13px}
+.contact a{color:#2f80ff;text-decoration:none}
+
+/* Dock with water fill */
+.dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;padding:8px;border:1px solid var(--line);border-radius:99px;background:var(--bg);box-shadow:0 8px 30px #0002;z-index:5}
+.dock a,.dock button{position:relative;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--text);cursor:pointer;isolation:isolate;transition:transform .25s,color .25s}
+.dock svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock>*::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;clip-path:circle(50%);background:radial-gradient(circle at 50% -38px,transparent 46px,var(--water) 47px);background-size:100% 100%;transform:translateY(100%);opacity:0;transition:transform .5s,opacity .3s}
+.dock>*:hover,.dock>*:focus-visible{transform:translateY(-8px) scale(1.15)}
+.dock>*:hover,.dock>*:focus-visible{transform:translateY(-8px) scale(1.15);color:#f91713}
+.dock>*::after{content:attr(data-tip);position:absolute;bottom:52px;font-size:12px;white-space:nowrap;color:var(--text);opacity:0;pointer-events:none}
+.dock>*:hover::after{opacity:1}
+
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(8px)}}
+@keyframes blob{0%,100%{border-radius:58% 42% 48% 52%/50% 55% 45% 50%}50%{border-radius:42% 58% 55% 45%/55% 44% 56% 45%}}
+@keyframes flow{to{background-position:-200%}}
+@keyframes wave{50%{transform:rotate(18deg)}}
+@keyframes ripple{to{transform:scale(8);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{translate:0 -6px}}
+@keyframes slosh{from{clip-path:ellipse(60% 52% at 40% 52%)}to{clip-path:ellipse(60% 52% at 60% 48%)}}
+@media(max-width:500px){.hero{flex-direction:column-reverse;text-align:center}main{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* Top menu */
+section,header{scroll-margin-top:72px}
+.top{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top a{color:var(--text);text-decoration:none}
+.logo{font-weight:700}
+#menu{display:flex;gap:20px}
+#menu a:hover{color:var(--water)}
+#burger{display:none;width:40px;height:40px;background:none;border:0;cursor:pointer}
+#burger span{display:block;width:22px;height:2px;margin:5px auto;background:var(--text);transition:.3s}
+#burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#burger[aria-expanded=true] span:nth-child(2){opacity:0}
+#burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Certificate gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.gallery button{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:none;color:var(--text);font:inherit;cursor:pointer;transition:.3s}
+.gallery button:hover{transform:translateY(-5px);border-color:var(--water)}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#viewer{margin:auto;max-width:min(92vw,800px);padding:14px;text-align:center;border:0;border-radius:14px;background:var(--bg);color:var(--text)}
+#viewer::backdrop{background:#000b}
+#viewer img{max-width:100%;max-height:75vh}
+#viewer button{display:block;margin:0 0 8px auto;width:34px;height:34px;border:0;border-radius:50%;cursor:pointer}
+
+@media(max-width:700px){
+  #burger{display:block}
+  #menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+  #menu.open{display:flex}
+  #menu a{padding:12px 22px}
+}
+@media(max-width:380px){.dock{gap:2px}.row{flex-wrap:wrap}}
+/* Typing name */
+.typing{display:block;min-height:1.2em;white-space:nowrap}
+.cursor{display:inline-block;width:3px;height:.9em;margin-left:4px;vertical-align:-.08em;background:var(--text);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* Panda on Get in Touch box */
+.contact{margin-top:120px}
+#panda{position:absolute;right:20px;bottom:100%;width:80px;height:88px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#panda svg{display:block;width:100%;height:100%}
+#panda.jump{animation:jump .7s ease}
+@keyframes jump{
+  15%{transform:scale(1.1,.85)}
+  50%{transform:translateY(-55px) scale(.95,1.05)}
+  85%{transform:scale(1.08,.9)}
+}
+#skills .actions, #gallery .actions { justify-content: center; }
