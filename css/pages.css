@@ -27,3 +27,5 @@ button.btn{background:none;font:inherit;font-size:13px;cursor:pointer}
 .gallery button small { line-height: 1.5; text-align: left; }
 #albums section:first-child .gallery { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 600px) { #albums section:first-child .gallery { grid-template-columns: 1fr; } }
+.reveal { opacity: 0; transform: translateY(60px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.show { opacity: 1; transform: none; }
