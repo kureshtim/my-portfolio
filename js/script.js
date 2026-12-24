@@ -103,4 +103,10 @@ function typeName() {
   setTimeout(typeName, delay);
 }
 typeName();
-
+// Get in Touch: scroll garda mathi uthne
+const contact = document.getElementById('contact');
+contact.classList.add('reveal');
+new IntersectionObserver(([e]) => {
+  if (e.intersectionRatio >= 0.15) contact.classList.add('show');
+  else if (!e.isIntersecting) contact.classList.remove('show');
+}, { threshold: [0, 0.15] }).observe(contact);
